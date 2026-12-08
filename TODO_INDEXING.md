@@ -18,7 +18,10 @@ This checklist separates **brand-new URLs** that need manual indexing from **alr
 
 These URLs were newly created or published recently and require an initial manual crawl request in GSC:
 
-- [ ] `https://adilrahman.cc/blog/generate-binary-favicon-ico-javascript-canvas`
+- [ ] `https://adilrahman.cc/blog/web-based-wav-to-mp3-converters-compared`
+  - **Type**: New Comparison & Web Audio Blog Post (Published Dec 8, 2026)
+  - **Target Keywords**: *newest web-based wav to mp3 converters, wav to mp3 converters compared side by side, in-browser wav to mp3 converter*
+- [x] `https://adilrahman.cc/blog/generate-binary-favicon-ico-javascript-canvas`
   - **Type**: New Web Standards & Browser APIs Blog Post (Published Dec 4, 2026)
   - **Target Keywords**: *generate favicon.ico in javascript, create binary ico file canvas javascript, google search favicon 48x48 requirements, in browser favicon generator client zip*
 - [x] `https://adilrahman.cc/blog/hybrid-video-transcoding-in-browser-cloud-ffmpeg`

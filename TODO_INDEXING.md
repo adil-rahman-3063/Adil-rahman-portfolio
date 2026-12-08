@@ -18,6 +18,9 @@ This checklist separates **brand-new URLs** that need manual indexing from **alr
 
 These URLs were newly created or published recently and require an initial manual crawl request in GSC:
 
+- [ ] `https://adilrahman.cc/blog/run-nodejs-daemon-silently-windows-zero-console-flashes`
+  - **Type**: New Windows Internals & Node.js Systems Blog Post (Published Dec 8, 2026)
+  - **Target Keywords**: *node.js hide console window windows, windowsHide true child_process, csc.exe target:winexe system tray, prevent duplicate node.js daemon windows*
 - [ ] `https://adilrahman.cc/blog/web-based-wav-to-mp3-converters-compared`
   - **Type**: New Comparison & Web Audio Blog Post (Published Dec 8, 2026)
   - **Target Keywords**: *newest web-based wav to mp3 converters, wav to mp3 converters compared side by side, in-browser wav to mp3 converter*

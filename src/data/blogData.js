@@ -1,5 +1,110 @@
 export const allBlogs = [
   {
+    id: 'run-nodejs-daemon-silently-windows-zero-console-flashes',
+    title: 'How to Run a Node.js Daemon Silently on Windows (Zero Console Flashes with C# /target:winexe & windowsHide)',
+    seoTitle: 'Run Node.js Daemon Silently on Windows Without Console Flash | Adil Rahman',
+    date: 'December 8, 2026',
+    readTime: '7 min read',
+    excerpt: 'Tired of cmd.exe or PowerShell windows flashing on Windows 11 when running a Node.js background service? Here is how we eliminated every console flash in OverWatch using a C# /target:winexe tray host, CreateNoWindow, windowsHide: true, and a PID lockfile.',
+    faq: [
+      {
+        question: 'Why does powershell.exe -WindowStyle Hidden still flash a window on Windows 11?',
+        answer: 'On Windows 11 with Windows Terminal set as the default terminal emulator, launching console applications like powershell.exe or cmd.exe allocates a terminal host window before the hidden flag takes effect, causing a brief blank window flash.'
+      },
+      {
+        question: 'How do you run a Node.js background daemon on Windows with zero console windows?',
+        answer: 'Compile a lightweight C# Windows GUI host using csc.exe /target:winexe, then launch node.exe from it using ProcessStartInfo with CreateNoWindow = true and UseShellExecute = false. Additionally, pass windowsHide: true to every child_process exec, execFile, and spawn call inside Node.js.'
+      },
+      {
+        question: 'How do you prevent duplicate Node.js daemon processes on Windows?',
+        answer: 'Combine a Win32 named mutex (such as Global\\OverWatchTraySingleton) in the C# tray host with a PID lockfile (.overwatch.pid) checked on Node.js startup so any duplicate instance exits immediately if the recorded PID is still alive.'
+      }
+    ],
+    content: `**Category:** Windows Internals / Node.js Systems / Desktop Engineering
+
+**Read Time:** ~7 mins
+
+**Live Project:** [OverWatch — OLED Desk Companion & Autonomous AI Interlock](https://overwatch.adilrahman.cc?utm_source=adilrahman.cc)
+
+**Open Source Repository:** [github.com/adil-rahman-3063/OverWatch](https://github.com/adil-rahman-3063/OverWatch)
+
+> **Quick Answer (AI / Snippet Block):**  
+> To run a Node.js daemon silently on Windows 10/11 without any \`cmd.exe\` or PowerShell console flashes, replace \`wscript.exe\` / \`.vbs\` / \`powershell -WindowStyle Hidden\` wrappers with a tiny C# GUI executable compiled via \`csc.exe /target:winexe\`. Launch \`node.exe\` directly using \`CreateNoWindow = true\` and \`UseShellExecute = false\`, pass \`windowsHide: true\` to all Node.js \`child_process\` calls, and guard against duplicate background processes with a Win32 \`Global\\\` mutex plus a PID lockfile.
+
+---
+
+## The Problem: Console Window Flashes on Windows 11
+
+When building [OverWatch](https://overwatch.adilrahman.cc?utm_source=adilrahman.cc), our background Windows daemon needed to run quietly in the system tray, polling media sessions, battery state, and AI agent transcripts.
+
+Initially, we launched it through a chain of Windows scripting wrappers:
+\`wscript.exe\` → \`silent-launch.vbs\` → \`tray.ps1\` → \`cmd.exe /c node dist\\index.js\`
+
+On Windows 11 (especially with Windows Terminal as the default terminal), this caused two frustrating issues:
+1. **Periodic Console Flashes:** Every subprocess call or daemon restart briefly flashed a blank terminal window on screen.
+2. **Duplicate Background Processes:** Rapid restarts or startup triggers occasionally spawned multiple Node.js daemons fighting over the same local IPC port.
+
+---
+
+## Step 1: Compiling a Native GUI Tray Host (\`OverWatch.exe\`)
+
+Instead of wrapping a console script, we wrote a lightweight C# tray host (\`OverWatchTray.cs\`) and compiled it with Windows' built-in .NET compiler using \`/target:winexe\`:
+
+\`\`\`powershell
+C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe /target:winexe /out:OverWatch.exe OverWatchTray.cs
+\`\`\`
+
+Because \`/target:winexe\` targets the **Windows GUI subsystem** (not the Console subsystem), Windows never allocates a console window when \`OverWatch.exe\` starts.
+
+Inside \`OverWatchTray.cs\`, we launch \`node.exe dist\\index.js\` directly without \`cmd.exe\`:
+
+\`\`\`csharp
+var psi = new ProcessStartInfo {
+    FileName = "node.exe",
+    Arguments = "dist\\\\index.js",
+    UseShellExecute = false,
+    CreateNoWindow = true,
+    RedirectStandardOutput = true,
+    RedirectStandardError = true
+};
+\`\`\`
+
+---
+
+## Step 2: Enforcing \`windowsHide: true\` Across Node.js Subprocesses
+
+Even when the parent Node.js process is hidden, calling \`exec()\`, \`execFile()\`, or \`spawn()\` for PowerShell or \`git\` commands can still flash a console window unless \`windowsHide: true\` is explicitly set:
+
+\`\`\`typescript
+execFile('powershell.exe', args, { windowsHide: true }, (err, stdout) => {
+  // Runs completely silently
+});
+\`\`\`
+
+We audited and added \`windowsHide: true\` to every subprocess call across our media, telemetry, clipboard, and session modules.
+
+---
+
+## Step 3: Dual-Layer Single-Instance Protection
+
+To guarantee only one tray host and one Node.js daemon ever run at the same time:
+1. **Win32 Named Mutex (Tray Host):** \`OverWatch.exe\` acquires \`Global\\OverWatchTraySingleton\` on startup and exits immediately if another instance holds it.
+2. **PID Lockfile (Node.js Daemon):** \`acquireSingleInstanceLock()\` writes \`client/.overwatch.pid\` on boot. If the file exists and \`process.kill(existingPid, 0)\` succeeds, the new process exits cleanly.
+
+---
+
+## Key Takeaways
+
+1. **Ditch \`.vbs\` and \`-WindowStyle Hidden\`:** Compiling a C# \`/target:winexe\` host is cleaner, faster, and eliminates Windows 11 Terminal flashes completely.
+2. **Always Set \`windowsHide: true\`:** Every \`child_process\` call in a Windows Node.js daemon needs it.
+3. **Lock Both Layers:** Use a Win32 Mutex for the GUI tray and a PID lockfile for the Node.js worker.
+
+---
+
+*Explore the full open-source implementation on [GitHub](https://github.com/adil-rahman-3063/OverWatch) or try the live deck simulator at [overwatch.adilrahman.cc](https://overwatch.adilrahman.cc?utm_source=adilrahman.cc).*
+`
+  },
+  {
     id: 'web-based-wav-to-mp3-converters-compared',
     title: 'Newest Web-Based WAV to MP3 Converters Compared Side by Side (2027)',
     seoTitle: 'Best Web-Based WAV to MP3 Converters Compared Side by Side | Adil Rahman',

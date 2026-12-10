@@ -46,7 +46,7 @@
     html,
     body {
       margin: 0;
-      min-height: 100%;
+      height: 100%;
       background: var(--paper);
       color: var(--ink);
       padding-top: env(safe-area-inset-top, 0px);
@@ -123,110 +123,17 @@
 
     .print-hint {
       position: fixed;
-      top: calc(62px + env(safe-area-inset-top, 0px));
+      top: calc(60px + env(safe-area-inset-top, 0px));
       right: 16px;
       z-index: 59;
-      max-width: 250px;
+      max-width: 240px;
       background: #1D1F23;
       color: #C9CBC7;
       font-size: 11px;
       line-height: 1.5;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      box-sizing: border-box;
-      transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                  height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                  padding 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-radius 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-                  background 0.2s ease,
-                  box-shadow 0.3s ease;
-      overflow: hidden;
-    }
-
-    .print-hint-icon {
-      display: none;
-      font-family: 'Inter', -apple-system, sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      line-height: 1;
-      color: var(--accent-bright);
-      text-align: center;
-      user-select: none;
-    }
-
-    .print-hint-text {
-      font-family: 'Inter', -apple-system, sans-serif;
-      font-size: 11px;
-      line-height: 1.5;
-      color: #C9CBC7;
-      transition: opacity 0.2s ease;
-    }
-
-    /* Shrunk state: compact circular exclamation badge after 3 seconds */
-    .print-hint.shrunk {
-      width: 28px;
-      height: 28px;
-      max-width: 28px;
-      max-height: 28px;
-      padding: 0;
-      border-radius: 50%;
-      border-color: var(--accent-bright);
-      background: #15171A;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 0 10px rgba(53, 168, 151, 0.25);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .print-hint.shrunk .print-hint-icon {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      height: 100%;
-    }
-
-    .print-hint.shrunk .print-hint-text {
-      display: none;
-      opacity: 0;
-    }
-
-    /* Hover or active expansion when shrunk */
-    .print-hint.shrunk:hover,
-    .print-hint.shrunk.expanded {
-      width: auto;
-      height: auto;
-      max-width: 260px;
-      max-height: 300px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      background: #1D1F23;
-      border-color: var(--accent-bright);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 14px rgba(53, 168, 151, 0.3);
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      cursor: default;
-    }
-
-    .print-hint.shrunk:hover .print-hint-icon,
-    .print-hint.shrunk.expanded .print-hint-icon {
-      display: block;
-      width: auto;
-      height: auto;
-      margin-top: 1px;
-    }
-
-    .print-hint.shrunk:hover .print-hint-text,
-    .print-hint.shrunk.expanded .print-hint-text {
-      display: block;
-      opacity: 1;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
     /* ---------- Theme Color Picker Launcher & Panel ---------- */
@@ -599,7 +506,7 @@
     }
 
     @media (max-width: 760px) {
-      .print-hint:not(.shrunk) {
+      .print-hint {
         display: none;
       }
     }
@@ -652,8 +559,22 @@
       margin-bottom: 0;
     }
 
+    .contact-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 6px;
+      align-items: baseline;
+    }
+
+    .contact-sep {
+      color: var(--panel-muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      user-select: none;
+    }
+
     .contact-item {
-      display: block;
+      display: inline-block;
       font-family: 'IBM Plex Mono', monospace;
       font-size: 11px;
       color: var(--panel-text);
@@ -851,9 +772,9 @@
       font-weight: 500;
       font-size: 19px;
       color: var(--ink);
-      margin: 34px 0 4px 0;
+      margin: 14px 0 4px 0;
       position: relative;
-      padding-bottom: 12px;
+      padding-bottom: 6px;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -1337,7 +1258,7 @@
         font-weight: 700 !important;
         text-transform: uppercase !important;
         letter-spacing: 0.8px !important;
-        margin: 18px 0 8px 0 !important;
+        margin: 10px 0 4px 0 !important;
         padding-bottom: 3px !important;
         border-bottom: 1.5px solid #000000 !important;
         font-family: 'Inter', sans-serif !important;
@@ -1352,7 +1273,7 @@
       }
 
       body.ats-print .sidebar-section {
-        margin-bottom: 14px !important;
+        margin-bottom: 6px !important;
       }
 
       body.ats-print .profile-text {
@@ -1502,10 +1423,6 @@
     @media (max-width: 760px) {
       .doc {
         grid-template-columns: 1fr;
-        max-width: 100%;
-        min-height: auto;
-        overflow-x: hidden;
-        box-sizing: border-box;
       }
 
       .sidebar::after {
@@ -1513,150 +1430,15 @@
       }
 
       .sidebar {
-        padding: 56px 18px 24px 18px;
-        box-sizing: border-box;
-        overflow-x: hidden;
-      }
-
-      .name {
-        font-size: 28px;
-        line-height: 1.15;
-        word-break: break-word;
-      }
-
-      .tagline {
-        font-size: 13px;
-        margin: 0 0 20px 0;
-        padding-bottom: 16px;
+        padding: 44px 24px 30px 24px;
       }
 
       .main {
-        padding: 26px 18px 60px 18px;
-        box-sizing: border-box;
-        overflow-x: hidden;
-      }
-
-      h2.section {
-        font-size: 18px;
-        margin: 26px 0 4px 0;
-      }
-
-      /* Compact Floating Toolbar on Mobile */
-      .toolbar {
-        top: calc(8px + env(safe-area-inset-top, 0px));
-        right: 8px;
-        padding: 4px 6px;
-        gap: 4px;
-        border-radius: 8px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-      }
-
-      .toolbar .save-status {
-        display: none;
-      }
-
-      .toolbar button {
-        font-size: 11px;
-        padding: 5px 8px;
-        white-space: nowrap;
-      }
-
-      .btn-full-text {
-        display: none;
-      }
-
-      /* Compact Theme Launcher */
-      .theme-picker-launcher {
-        top: calc(8px + env(safe-area-inset-top, 0px));
-        left: 8px;
-        padding: 5px 9px;
-        font-size: 11px;
-        border-radius: 8px;
-        gap: 4px;
-        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        padding: 34px 22px 60px 22px;
       }
 
       .theme-picker-panel {
-        top: calc(48px + env(safe-area-inset-top, 0px));
-        left: 8px;
-        right: 8px;
-        width: auto;
-        max-width: calc(100vw - 16px);
-        max-height: calc(100dvh - 58px);
-        padding: 14px;
-        box-sizing: border-box;
-      }
-
-      .print-hint {
-        top: calc(50px + env(safe-area-inset-top, 0px));
-        right: 8px;
-      }
-
-      /* Touch Target Improvements for Mobile */
-      .role-row {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 2px;
-        margin-top: 14px;
-      }
-
-      .role-dates {
-        font-size: 11px;
-        margin-top: 1px;
-      }
-
-      .bullet-actions,
-      .sidebar .skill-row .row-actions {
-        opacity: 0.85;
-      }
-
-      .bullet-btn {
-        font-size: 11px;
-        padding: 3px 6px;
-        min-width: 22px;
-        min-height: 22px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        touch-action: manipulation;
-      }
-
-      .mini-btn {
-        font-size: 11.5px;
-        padding: 6px 10px;
-        min-height: 28px;
-        border-radius: 5px;
-        touch-action: manipulation;
-      }
-
-      .block-controls {
-        flex-wrap: wrap;
-        gap: 6px;
-        margin-bottom: 18px;
-      }
-
-      .pop-btn {
-        min-width: 32px;
-        height: 30px;
-        font-size: 13px;
-      }
-
-      .remove-inline {
-        font-size: 12px;
-        opacity: 0.85;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .theme-picker-launcher .theme-launcher-label {
-        display: none;
-      }
-      .theme-picker-launcher {
-        padding: 5px 8px;
-      }
-      .toolbar button {
-        padding: 4px 6px;
-        font-size: 10px;
+        width: calc(100vw - 32px);
       }
     }
   </style>
@@ -1762,13 +1544,10 @@
   <div class="toolbar no-print">
     <span class="save-status" id="saveStatus">Autosaves as you type</span>
     <button class="btn-secondary" id="resetBtn">Reset</button>
-    <button class="btn-secondary" id="atsPrintBtn"><span class="btn-full-text">Download </span>ATS PDF</button>
-    <button class="btn-primary" id="printBtn"><span class="btn-full-text">Download </span>Design PDF</button>
+    <button class="btn-secondary" id="atsPrintBtn">Download ATS PDF</button>
+    <button class="btn-primary" id="printBtn">Download Design PDF</button>
   </div>
-  <div class="print-hint no-print" id="printHint" role="button" tabindex="0" title="Click to view ATS export tip" aria-label="ATS export tips and instructions">
-    <span class="print-hint-icon" aria-hidden="true">!</span>
-    <span class="print-hint-text">Tip: Use the ATS # box on the left of any section header to customize its export sequence for ATS PDF. In the print dialog, turn off &quot;Headers and footers&quot; for a clean PDF.</span>
-  </div>
+  <div class="print-hint no-print" id="printHint">Tip: Use the ATS # box on the left of any section header to customize its export sequence for ATS PDF. In the print dialog, turn off "Headers and footers" for a clean PDF.</div>
 
       <div id="selectionPopup" class="selection-popup no-print">
     <button id="popBoldBtn" class="pop-btn" title="Bold (Ctrl+B)"><b>B</b></button>
@@ -1781,8 +1560,7 @@
 
     <aside class="sidebar">
       <div class="name" contenteditable="true" data-field="name">Adil Rahiman</div>
-      <div class="tagline" contenteditable="true" data-field="tagline">Freelance Full-Stack &amp; Mobile
-        Developer<br>B.Tech CSE, Class of 2026</div>
+      <div class="tagline" contenteditable="true" data-field="tagline">Full-Stack Developer | Web &amp; Mobile Application Developer</div>
 
       <div id="sidebarSections"></div>
     </aside>
@@ -1797,6 +1575,9 @@
           scheduling application in active use, and a self-hosted event registration platform. Core stack: Flutter, Dart,
           Supabase, Firebase, FastAPI, and Cloudflare Workers, with growing experience in AI-assisted development (OpenAI
           API) and workflow automation (Google Apps Script).</p>
+        <div class="no-print block-controls">
+          <button class="mini-btn" data-delete-main="profile">Delete section</button>
+        </div>
       </div>
 
       <div class="main-section main-section-experience" data-section="experience">
@@ -1805,6 +1586,7 @@
         <div class="no-print block-controls">
           <button class="mini-btn" data-add="experience">+ Add experience</button>
           <button class="mini-btn" data-space="experience">+ Add blank space</button>
+          <button class="mini-btn" data-delete-main="experience">Delete section</button>
         </div>
       </div>
 
@@ -1814,6 +1596,7 @@
         <div class="no-print block-controls">
           <button class="mini-btn" data-add="project">+ Add project</button>
           <button class="mini-btn" data-space="projects">+ Add blank space</button>
+          <button class="mini-btn" data-delete-main="projects">Delete section</button>
         </div>
       </div>
 
@@ -1836,14 +1619,15 @@
       };
 
       const defaultData = {
-        sidebarOrder: ["contact", "skills", "education", "softskills", "languages", "cocurricular"],
+        sidebarOrder: ["contact", "education", "skills", "softskills", "languages", "cocurricular"],
+        hiddenMainSections: [],
         atsOrder: {
           contact: 1,
           profile: 2,
           experience: 3,
           projects: 4,
-          skills: 5,
-          education: 6,
+          education: 5,
+          skills: 6,
           softskills: 7,
           languages: 8,
           cocurricular: 9
@@ -1875,10 +1659,16 @@
           }
         ],
         projects: [
-          { title: "ZMR Music", org: "Personal Project", bullets: ["Premium YouTube Music client with background audio, gesture navigation, and offline-friendly caching."], tech: ["Flutter", "Riverpod", "just_audio", "Supabase", "Cloudflare Workers"] },
-          { title: "ViewPick", org: "Personal Project — Live", bullets: ["Tinder-style movie discovery progressive web app with swipe-based browsing and smart recommendations."], tech: ["Flutter Web", "Supabase", "TMDB API", "Firebase Analytics", "PWA"] },
-          { title: "C-Alert", org: "B.Tech Main Project", bullets: ["Incident reporting mobile application using on-device deepfake detection and GPS-verified media submission."], tech: ["Flutter", "TensorFlow Lite", "Supabase", "OpenStreetMap"] },
-          { title: "Poshan Abhiyaan", org: "B.Tech Mini Project", bullets: ["Nutrition tracking application for community health workers, syncing records via Google Sheets, Drive, and Calendar APIs."], tech: ["Flutter", "Google Sheets API", "Google Drive API", "Calendar API"] }
+          { title: "Poshan Abhiyaan", org: "B.Tech Mini Project", bullets: ["Offline-first mobile healthcare and child nutrition tracker for rural health workers, conforming to WHO standards with background queuing."], tech: ["Flutter", "SQLite", "Google Sheets API", "Google Drive API"] },
+          { title: "C-Alert", org: "B.Tech Main Project", bullets: ["Civic safety and incident reporting mobile app using dual TensorFlow Lite models for on-device deepfake/noise detection and GPS/EXIF verification."], tech: ["Flutter", "TensorFlow Lite", "Supabase", "OpenStreetMap"] },
+          { title: "AR Membership Manager", org: "SaaS & Cloud Platform", bullets: ["Multi-tenant B2B subscription and member management platform with Google Sheets two-way sync, mobile QR check-ins, and automated WhatsApp billing."], tech: ["Next.js", "Supabase", "Google Sheets API", "WhatsApp"] },
+          { title: "Fileo (fileo.cc)", org: "Niche Site & Digital Utility", bullets: ["100% in-browser, privacy-first file conversion and utilities platform featuring hybrid video transcoding."], tech: ["Astro 5", "Tailwind CSS", "WebAssembly", "Canvas API"] },
+          { title: "Edu Amicus Cloud Migration", org: "Freelance / Client System", bullets: ["Full-stack cloud architecture handling SQLite-to-Supabase migration and edge-proxied deployment."], tech: ["Docker", "Python", "FastAPI", "React", "Supabase"] },
+          { title: "Red Parrot Scheduler", org: "Freelance / Client System", bullets: ["Institutional demo-session scheduler built for administrators and students."], tech: ["Flutter", "Supabase"] },
+          { title: "Custom Shopify Storefronts (T2 Autohaus)", org: "Freelance / E-Commerce", bullets: ["Bespoke e-commerce theme and storefront engineering for an automotive brand."], tech: ["Shopify", "Liquid", "HTML5", "CSS3", "JavaScript"] },
+          { title: "ISSAA Event Registration Portal", org: "Freelance / Client System", bullets: ["Lightweight, responsive event registration system integrated directly with Google Sheets for zero-backend data handling."], tech: ["HTML5", "CSS3", "JavaScript", "Google Sheets"] },
+          { title: "ViewPick", org: "Personal Project — Live", bullets: ["Swipe-based movie discovery progressive web app with custom animation curves and smart recommendations."], tech: ["Flutter Web", "TMDB API", "Supabase", "Firebase Analytics", "PWA"] },
+          { title: "Free ATS Resume Builder", org: "Personal / Open-Source Project", bullets: ["Client-side browser utility featuring dual PDF export mechanisms."], tech: ["HTML5", "CSS3", "JavaScript"] }
         ],
         skills: [
           { label: "Mobile", value: "Flutter, Dart, Riverpod, Progressive Web Apps, Responsive Design, Native Integrations" },
@@ -1911,7 +1701,7 @@
         ],
         spacers: { contact: [], experience: [], projects: [], skills: [], education: [], softskills: [], languages: [], cocurricular: [] },
         fields: {
-          location: "Punnayurkulam, Thrissur, Kerala",
+          location: "Kerala",
           phone: "+91 9207114070",
           email: "adilrahman3063@gmail.com",
           website: '<a href="https://adilrahman.cc" target="_blank">adilrahman.cc</a>',
@@ -2001,7 +1791,7 @@
               if (!state.spacers[k]) state.spacers[k] = [];
             });
             if (!state.sidebarOrder) {
-              state.sidebarOrder = ["contact", "skills", "education", "softskills", "languages", "cocurricular"];
+              state.sidebarOrder = ["contact", "education", "skills", "softskills", "languages", "cocurricular"];
             } else if (!state.sidebarOrder.includes("skills")) {
               const cIdx = state.sidebarOrder.indexOf("contact");
               if (cIdx !== -1) {
@@ -2015,8 +1805,8 @@
               profile: 2,
               experience: 3,
               projects: 4,
-              skills: 5,
-              education: 6,
+              education: 5,
+              skills: 6,
               softskills: 7,
               languages: 8,
               cocurricular: 9
@@ -2422,6 +2212,14 @@
         });
         blockControls.appendChild(spaceBtn);
 
+        const deleteSectionBtn = el("button", { className: "mini-btn", text: "Delete section" });
+        deleteSectionBtn.addEventListener("click", () => {
+          state.sidebarOrder.splice(sIdx, 1);
+          saveState();
+          renderSidebar();
+        });
+        blockControls.appendChild(deleteSectionBtn);
+
         container.appendChild(blockControls);
       }
 
@@ -2448,12 +2246,20 @@
 
             const itemsWrap = el("div", { style: "display: contents;" });
             itemsWrap.innerHTML = `
-              <span class="contact-item" contenteditable="true" data-field="location">${state.fields.location || 'Punnayurkulam, Thrissur, Kerala'}</span>
-              <span class="contact-item" contenteditable="true" data-field="phone">${state.fields.phone || '+91 9207114070'}</span>
-              <span class="contact-item" contenteditable="true" data-field="email">${state.fields.email || 'adilrahman3063@gmail.com'}</span>
-              <span class="contact-item" contenteditable="true" data-field="website">${state.fields.website || '<a href="https://adilrahman.cc" target="_blank">adilrahman.cc</a>'}</span>
-              <span class="contact-item" contenteditable="true" data-field="linkedin">${state.fields.linkedin || '<a href="https://www.linkedin.com/in/adil-rahiman-3815b5290/" target="_blank">linkedin.com/in/adil-rahiman-3815b5290</a>'}</span>
-              <span class="contact-item" contenteditable="true" data-field="github">${state.fields.github || '<a href="https://github.com/adil-rahman-3063" target="_blank">github.com/adil-rahman-3063</a>'}</span>
+              <div class="contact-line">
+                <span class="contact-item" contenteditable="true" data-field="location">${state.fields.location || 'Kerala'}</span>
+                <span class="contact-sep">|</span>
+                <span class="contact-item" contenteditable="true" data-field="phone">${state.fields.phone || '+91 9207114070'}</span>
+                <span class="contact-sep">|</span>
+                <span class="contact-item" contenteditable="true" data-field="email">${state.fields.email || 'adilrahman3063@gmail.com'}</span>
+              </div>
+              <div class="contact-line">
+                <span class="contact-item" contenteditable="true" data-field="linkedin">${state.fields.linkedin || '<a href="https://www.linkedin.com/in/adil-rahiman-3815b5290/" target="_blank">linkedin.com/in/adil-rahiman-3815b5290</a>'}</span>
+                <span class="contact-sep">|</span>
+                <span class="contact-item" contenteditable="true" data-field="github">${state.fields.github || '<a href="https://github.com/adil-rahman-3063" target="_blank">github.com/adil-rahman-3063</a>'}</span>
+                <span class="contact-sep">|</span>
+                <span class="contact-item" contenteditable="true" data-field="website">${state.fields.website || '<a href="https://adilrahman.cc" target="_blank">adilrahman.cc</a>'}</span>
+              </div>
             `;
             block.appendChild(itemsWrap);
             secWrap.appendChild(block);
@@ -2649,10 +2455,6 @@
           addRemoveRow.appendChild(removeBlockBtn);
           block.appendChild(addRemoveRow);
 
-          const techWrap = el("div", {});
-          renderTechTags(techWrap, item.tech, (newTech) => { item.tech = newTech; saveState(); });
-          block.appendChild(techWrap);
-
           container.appendChild(block);
         });
         renderSpacers(container, "experience");
@@ -2676,6 +2478,10 @@
           });
           row.appendChild(titleSpan);
           block.appendChild(row);
+
+          const techWrap = el("div", {});
+          renderTechTags(techWrap, item.tech, (newTech) => { item.tech = newTech; saveState(); });
+          block.appendChild(techWrap);
 
           renderBullets(block, item.bullets, renderProjects);
 
@@ -2711,10 +2517,6 @@
           addRemoveRow.appendChild(removeBlockBtn);
           block.appendChild(addRemoveRow);
 
-          const techWrap = el("div", {});
-          renderTechTags(techWrap, item.tech, (newTech) => { item.tech = newTech; saveState(); });
-          block.appendChild(techWrap);
-
           container.appendChild(block);
         });
         renderSpacers(container, "projects");
@@ -2738,9 +2540,22 @@
         renderProjects();
         applyAtsOrderToDom();
         applyColorsToDom();
+        document.querySelectorAll(".main-section[data-section]").forEach(sec => {
+          const key = sec.getAttribute("data-section");
+          sec.style.display = (state.hiddenMainSections || []).includes(key) ? "none" : "";
+        });
       }
 
       document.addEventListener("click", (e) => {
+        const delMainBtn = e.target.closest("[data-delete-main]");
+        if (delMainBtn) {
+          const key = delMainBtn.getAttribute("data-delete-main");
+          if (!state.hiddenMainSections) state.hiddenMainSections = [];
+          if (!state.hiddenMainSections.includes(key)) state.hiddenMainSections.push(key);
+          saveState();
+          renderAll();
+          return;
+        }
         const spaceBtn = e.target.closest("[data-space]");
         if (spaceBtn) {
           const key = spaceBtn.getAttribute("data-space");
@@ -3054,77 +2869,8 @@
         }
       }, { passive: true });
 
-      function initPrintHint() {
-        const hintEl = document.getElementById("printHint");
-        if (!hintEl) return;
-
-        let hintTimer = setTimeout(() => {
-          if (!hintEl.matches(":hover")) {
-            hintEl.classList.add("shrunk");
-          }
-        }, 3000);
-
-        hintEl.addEventListener("mouseenter", () => {
-          if (!hintEl.classList.contains("shrunk") && hintTimer) {
-            clearTimeout(hintTimer);
-          }
-        });
-
-        hintEl.addEventListener("mouseleave", () => {
-          if (!hintEl.classList.contains("shrunk")) {
-            hintTimer = setTimeout(() => {
-              hintEl.classList.add("shrunk");
-            }, 1500);
-          } else {
-            hintEl.classList.remove("expanded");
-          }
-        });
-
-        hintEl.addEventListener("click", (e) => {
-          if (hintEl.classList.contains("shrunk")) {
-            e.stopPropagation();
-            hintEl.classList.toggle("expanded");
-          }
-        });
-
-        hintEl.addEventListener("keydown", (e) => {
-          if ((e.key === "Enter" || e.key === " ") && hintEl.classList.contains("shrunk")) {
-            e.preventDefault();
-            hintEl.classList.toggle("expanded");
-          }
-        });
-
-        document.addEventListener("click", (e) => {
-          if (hintEl.classList.contains("expanded") && !hintEl.contains(e.target)) {
-            hintEl.classList.remove("expanded");
-          }
-        });
-      }
-
       loadState();
       renderAll();
       initThemePicker();
-      initPrintHint();
-
-      // Auto-post precise height of .doc to parent window
-      let lastSentHeight = 0;
-      const postIframeHeight = () => {
-        try {
-          const docTarget = document.querySelector('.doc');
-          if (!docTarget) return;
-          const h = Math.ceil(docTarget.getBoundingClientRect().height);
-          if (h > 200 && Math.abs(h - lastSentHeight) > 8) {
-            lastSentHeight = h;
-            window.parent?.postMessage({ type: 'RESUME_IFRAME_HEIGHT', height: h }, '*');
-          }
-        } catch (e) {}
-      };
-      setTimeout(postIframeHeight, 150);
-      setTimeout(postIframeHeight, 500);
-      window.addEventListener('resize', postIframeHeight);
-      const docTarget = document.querySelector('.doc');
-      if (docTarget && typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(postIframeHeight).observe(docTarget);
-      }
     })();
   </script>
